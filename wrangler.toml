@@ -17,7 +17,7 @@ binding = "AI"
 [[d1_databases]]
 binding = "DB"
 database_name = "ft7-expense"
-database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+database_id = "d1ceef8d-3241-4145-a4d5-752c0af26f34"
 
 [vars]
 REPORT_TIMEZONE = "Asia/Phnom_Penh"
