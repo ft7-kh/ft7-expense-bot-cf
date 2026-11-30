@@ -1,0 +1,29 @@
+# Cloudflare Workers config for FT7 Expense Bot (free plan).
+name = "ft7-expense-bot"
+main = "worker/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Run the same bot.js / db.js / ocr.js as Node, with Worker-friendly stand-ins.
+[alias]
+"node-telegram-bot-api" = "./worker/telegram.js"
+"tesseract.js" = "./worker/tesseract-ai.js"
+"dotenv" = "./worker/noop.js"
+"http" = "./worker/noop.js"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ft7-expense"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+
+[vars]
+REPORT_TIMEZONE = "Asia/Phnom_Penh"
+# FORCE_DEFAULT_CURRENCY = "USD"   # optional, same meaning as before
+# ALLOWED_USER_IDS = ""            # optional, comma separated Telegram user IDs
+
+# Secrets (set with `npx wrangler secret put NAME`, never commit them):
+#   TELEGRAM_BOT_TOKEN  from @BotFather
+#   WEBHOOK_SECRET      any long random string (letters, numbers, _ and -)

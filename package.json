@@ -1,0 +1,22 @@
+{
+  "name": "ft7-expense-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot to log expenses from text or invoice/slip photos, sum totals, and settle. Runs free on Cloudflare Workers + D1.",
+  "main": "bot.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node bot.js",
+    "test": "node test/scenarios.test.js && node test/ocr-ai.test.js",
+    "test:worker": "node test/worker.smoke.js",
+    "deploy": "wrangler deploy",
+    "dev:worker": "wrangler dev"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "node-telegram-bot-api": "^0.66.0",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}
