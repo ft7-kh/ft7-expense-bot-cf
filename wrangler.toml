@@ -1,6 +1,7 @@
 # Cloudflare Workers config for FT7 Expense Bot (free plan).
 name = "ft7-expense-bot-cf"
 main = "worker/index.js"
+workers_dev = true
 compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 
